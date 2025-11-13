@@ -1,0 +1,12 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Backend em Go com Fiber, GORM, PostgreSQL, Redis, RabbitMQ, Swagger, Air e Testes.",
+        "title": "MultiTenant Auth Service API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:3000",
+    "basePath": "/",
+    "paths": {}
+}

@@ -1,0 +1,42 @@
+version: '3'
+
+tasks:
+  dev:
+    desc: Run development server with Air
+    cmds:
+      - air
+
+  test:
+    desc: Run unit tests
+    cmds:
+      - go test ./...
+
+  swag:
+    desc: Generate Swagger documentation
+    cmds:
+      - swag init -g cmd/api/main.go -o internal/docs
+
+  lint:
+    desc: Run basic linting (go vet)
+    cmds:
+      - go vet ./...
+
+  tidy:
+    desc: Sync and tidy Go modules
+    cmds:
+      - go mod tidy
+
+  migrate:up:
+    desc: Apply database migrations up
+    cmds:
+      - migrate -path ./migrations -database "postgres://postgres:postgres@localhost:5432/multitenant_auth?sslmode=disable" up
+
+  migrate:down:
+    desc: Revert last database migration
+    cmds:
+      - migrate -path ./migrations -database "postgres://postgres:postgres@localhost:5432/multitenant_auth?sslmode=disable" down 1
+
+  migrate:drop:
+    desc: Drop database migrations state and tables
+    cmds:
+      - migrate -path ./migrations -database "postgres://postgres:postgres@localhost:5432/multitenant_auth?sslmode=disable" drop
